@@ -104,26 +104,49 @@
 
 ## Архитектура проекта
 
+После оформления репозитория проект разделён на несколько основных папок:
+
 ```text
-lib/
-├── main.dart                          # точка входа в приложение
-├── models/
-│   ├── tflite_model.dart              # загрузка и запуск MNIST-модели
-│   └── unet_model.dart                # загрузка и запуск U-Net модели
-├── screens/
-│   ├── home_screen.dart               # главный экран с разделами приложения
-│   ├── image_screen.dart              # распознавание цифры по фото/изображению
-│   ├── drawing_screen.dart            # экран рисования цифры вручную
-│   └── unet_screen.dart               # экран сегментации изображения
-├── utils/
-│   ├── drawing_converter.dart         # перевод рисунка в формат MNIST
-│   ├── image_processor.dart           # подготовка изображения для модели
-│   └── image_utils.dart               # сохранение и обработка изображений
-└── widgets/
-    ├── drawing_canvas.dart            # холст для рисования
-    ├── image_comparison.dart          # сравнение оригинала и результата
-    └── result_display.dart            # отображение результатов распознавания
+kolyas_mnist_unet/
+├── app/                              # основной Flutter-проект
+│   ├── android/                      # Android-конфигурация приложения
+│   ├── assets/                       # модели .tflite, изображения и ресурсы
+│   ├── lib/
+│   │   ├── main.dart                 # точка входа в приложение
+│   │   ├── models/
+│   │   │   ├── tflite_model.dart     # загрузка и запуск MNIST-модели
+│   │   │   └── unet_model.dart       # загрузка и запуск U-Net модели
+│   │   ├── screens/
+│   │   │   ├── home_screen.dart      # главный экран с разделами приложения
+│   │   │   ├── image_screen.dart     # распознавание цифры по фото/изображению
+│   │   │   ├── drawing_screen.dart   # экран рисования цифры вручную
+│   │   │   └── unet_screen.dart      # экран сегментации изображения
+│   │   ├── utils/
+│   │   │   ├── drawing_converter.dart # перевод рисунка в формат MNIST
+│   │   │   ├── image_processor.dart   # подготовка изображения для модели
+│   │   │   └── image_utils.dart       # сохранение и обработка изображений
+│   │   └── widgets/
+│   │       ├── drawing_canvas.dart    # холст для рисования
+│   │       ├── image_comparison.dart  # сравнение оригинала и результата
+│   │       └── result_display.dart    # отображение результатов распознавания
+│   ├── pubspec.yaml                  # зависимости Flutter-проекта
+│   └── pubspec.lock
+├── docs/                             # иконка и скриншоты для README
+│   ├── images/
+│   └── screens/
+├── platforms/                        # дополнительные платформы Flutter
+│   ├── ios/
+│   ├── linux/
+│   ├── macos/
+│   ├── web/
+│   ├── windows/
+│   └── test/
+├── README.md                         # описание проекта
+├── .gitignore                        # исключения для Git
+└── app-release.apk                   # готовый APK, если добавлен в репозиторий
 ```
+
+Основной код приложения находится в папке **`app/lib/`**, поэтому все Flutter-команды нужно выполнять из папки **`app/`**.
 
 ---
 
@@ -146,7 +169,7 @@ lib/
 
 ```bash
 git clone https://github.com/kolyaspr/kolyas_mnist_unet.git
-cd kolyas_mnist_unet
+cd kolyas_mnist_unet/app
 ```
 
 Если репозиторий будет создан под другим аккаунтом или названием, замените ссылку на свою.
@@ -187,64 +210,118 @@ flutter run
 
 ## Как собрать APK
 
+Так как Flutter-проект находится в папке **`app/`**, команды сборки нужно выполнять из неё:
+
 ```bash
+cd app
 flutter clean
 flutter pub get
 flutter build apk --release
 ```
 
+Если вы уже находитесь в папке `app/`, команду `cd app` выполнять не нужно.
+
 Готовый APK будет находиться по пути:
 
 ```text
-build/app/outputs/flutter-apk/app-release.apk
+app/build/app/outputs/flutter-apk/app-release.apk
+```
+
+Если нужно положить APK в корень репозитория рядом с README, выполните из папки `app/`:
+
+```bash
+copy build\app\outputs\flutter-apk\app-release.apk ..\app-release.apk
+```
+
+На macOS/Linux аналогичная команда:
+
+```bash
+cp build/app/outputs/flutter-apk/app-release.apk ../app-release.apk
 ```
 
 ---
 
-## Как установить APK на Android
+## Как скачать и установить APK на Android
 
-### Способ 1. Через файл APK
+### Способ 1. Скачать готовый APK из репозитория
 
-1. Соберите APK командой:
+Если в корне репозитория есть файл **`app-release.apk`**, его можно скачать прямо с GitHub:
 
-   ```bash
-   flutter build apk --release
-   ```
-
-2. Найдите файл:
-
-   ```text
-   build/app/outputs/flutter-apk/app-release.apk
-   ```
-
-3. Передайте APK на Android-устройство.
-4. Откройте файл на телефоне.
-5. Разрешите установку из неизвестных источников, если Android попросит.
-6. Установите приложение.
+1. Откройте репозиторий `kolyas_mnist_unet`.
+2. Нажмите на файл `app-release.apk`.
+3. Нажмите **Download raw file**.
+4. Передайте APK на Android-устройство.
+5. Откройте файл на телефоне.
+6. Разрешите установку из неизвестных источников, если Android попросит.
+7. Установите приложение.
 
 ---
 
-### Способ 2. Через ADB
+### Способ 2. Собрать APK самостоятельно
+
+1. Клонируйте репозиторий и перейдите в папку проекта:
+
+   ```bash
+   git clone https://github.com/kolyaspr/kolyas_mnist_unet.git
+   cd kolyas_mnist_unet/app
+   ```
+
+2. Соберите APK:
+
+   ```bash
+   flutter clean
+   flutter pub get
+   flutter build apk --release
+   ```
+
+3. Готовый файл будет находиться здесь:
+
+   ```text
+   app/build/app/outputs/flutter-apk/app-release.apk
+   ```
+
+---
+
+### Способ 3. Через ADB
+
+Если вы находитесь в корне репозитория:
 
 ```bash
-adb install build/app/outputs/flutter-apk/app-release.apk
+adb install app/build/app/outputs/flutter-apk/app-release.apk
 ```
 
 При повторной установке:
 
 ```bash
-adb install -r build/app/outputs/flutter-apk/app-release.apk
+adb install -r app/build/app/outputs/flutter-apk/app-release.apk
+```
+
+Если вы уже находитесь в папке `app/`, используйте путь без `app/` в начале:
+
+```bash
+adb install build/app/outputs/flutter-apk/app-release.apk
 ```
 
 ---
 
 ## Команды для разработки
 
+Основные команды выполняются из папки **`app/`**:
+
 ```bash
+cd app
 flutter clean
 flutter pub get
 flutter run -d emulator-5554
 flutter build apk --release
+```
+
+Команды для публикации изменений в GitHub выполняются из корня репозитория:
+
+```bash
+git add .
+git commit -m "Update project structure and README"
+git push
 ```
 
 ---
