@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/app_icon.png" alt="Kolyas MNIST U-Net icon" width="150">
+<img src="docs/images/app_icon.png" alt="Kolyas MNIST U-Net icon" width="260">
 
 # Kolyas MNIST U-Net
 
